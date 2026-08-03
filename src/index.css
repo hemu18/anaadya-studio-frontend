@@ -1,0 +1,79 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-navy-dark text-gold-pale min-h-screen;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gold text-navy-dark font-semibold px-6 py-3 rounded-lg
+           hover:bg-gold-light active:bg-gold-dark
+           disabled:opacity-40 disabled:cursor-not-allowed
+           transition-all duration-200 text-sm tracking-wide;
+  }
+  .btn-secondary {
+    @apply border border-gold text-gold font-semibold px-6 py-3 rounded-lg
+           hover:bg-gold hover:text-navy-dark
+           disabled:opacity-40 disabled:cursor-not-allowed
+           transition-all duration-200 text-sm tracking-wide;
+  }
+  .btn-danger {
+    @apply bg-red-700 text-white font-semibold px-6 py-3 rounded-lg
+           hover:bg-red-600 active:bg-red-800
+           disabled:opacity-40 disabled:cursor-not-allowed
+           transition-all duration-200 text-sm tracking-wide;
+  }
+  .card {
+    @apply bg-navy-light border border-gold border-opacity-25 rounded-xl p-6 shadow-lg;
+  }
+  .input-field {
+    @apply w-full bg-navy-dark border border-gold border-opacity-30
+           rounded-lg px-4 py-3 text-gold-pale placeholder-gold
+           placeholder-opacity-40 focus:outline-none focus:border-gold
+           focus:border-opacity-80 transition-all duration-200 text-sm;
+  }
+  .select-field {
+    @apply w-full bg-navy-dark border border-gold border-opacity-30
+           rounded-lg px-4 py-3 text-gold-pale focus:outline-none
+           focus:border-gold focus:border-opacity-80
+           transition-all duration-200 text-sm cursor-pointer;
+  }
+  .label {
+    @apply block text-gold text-xs font-medium tracking-widest uppercase mb-2;
+  }
+  .section-title {
+    @apply text-gold font-serif text-xl tracking-wide mb-1;
+  }
+  .checklist-item {
+    @apply flex items-start gap-3 p-3 rounded-lg hover:bg-navy-dark transition-colors cursor-pointer;
+  }
+  .flag-banner {
+    @apply border border-yellow-500 border-opacity-60 bg-yellow-900 bg-opacity-20 rounded-lg p-4 mb-4;
+  }
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #090f2a; }
+::-webkit-scrollbar-thumb { background: #9A7510; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #D4A520; }
+
+@keyframes lotus-spin {
+  0% { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+.lotus-spin { animation: lotus-spin 2s ease-in-out infinite; }
+
+@keyframes shimmer {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+.shimmer { animation: shimmer 2s ease-in-out infinite; }
