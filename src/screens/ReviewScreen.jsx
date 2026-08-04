@@ -69,7 +69,7 @@ export default function ReviewScreen() {
     }
   }
 
-  const currentVariation = variations[selectedVariation]
+  const currentVariation = variations && variations.length > 0 ? variations[selectedVariation] : null
 
   return (
     <div className="min-h-screen">

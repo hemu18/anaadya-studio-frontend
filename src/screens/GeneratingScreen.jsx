@@ -41,7 +41,12 @@ export default function GeneratingScreen() {
       setSteps(data.steps || [])
       if (data.status === 'complete') {
         if (pollRef.current) clearInterval(pollRef.current)
-        setVariations(data.variations || [], data.system_flags || [])
+        const mappedVariations = (data.variations || []).map(v => ({
+          variation_id: v.variation_id,
+          review_url: v.review_url,
+          cloudinary_public_id: v.cloudinary_public_id,
+        }))
+        setVariations(mappedVariations, data.system_flags || [])
         setGateStatus(data.gate_status)
         navigate('/review')
       }
