@@ -44,6 +44,9 @@ export const api = {
 
   getLog: (params) => apiClient.get('/api/log', { params }),
 
+  getJobStatus: (jobId) =>
+    apiClient.get(`/api/job/${jobId}`),
+
   exportLog: (params) =>
     apiClient.get('/api/log/export', { params, responseType: 'blob' }),
 
