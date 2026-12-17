@@ -1,16 +1,31 @@
-# React + Vite
+# Anaadya Studio – Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The web app for [Anaadya Studio](https://github.com/hemu18/anaadya-studio-backend), an AI tool that turns one photo of a piece of jewellery into catalogue and on-model images, with a person approving every step.
 
-Currently, two official plugins are available:
+**Status: paused.** See the backend README for the full write-up: what worked, what broke and what's next.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Screens
 
-## React Compiler
+One screen per stage of the approval flow, so no step can be skipped:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Screen | What happens |
+| --- | --- |
+| Home | Start a new session |
+| Upload | Add the jewellery photo, type and size |
+| Image type | Choose catalogue or model image |
+| Rotation | For model images, see the suggested model profile |
+| Prompt review | Read and approve the prompt; blocked instructions are flagged |
+| Generating | Live progress while the background job runs |
+| Review | Compare variations against a checklist and approve one |
+| Download | Download the approved image |
+| Log | Every generation and its status |
 
-## Expanding the Oxlint configuration
+## Run it locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+```bash
+cp .env.example .env      # set VITE_API_URL to the backend, e.g. http://localhost:8000
+npm install
+npm run dev
+```
+
+Stack: React, Vite, Tailwind. Deployed on Vercel while live.
